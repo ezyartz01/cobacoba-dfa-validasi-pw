@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi DFA – Validasi Password</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="halo" aria-hidden="true"></div>
+<div class="ridge" aria-hidden="true"></div>
+
+<header class="banner">
+  <span class="lv">DFA</span>
+  <div><h1>Validasi Format Password</h1><div class="bar"></div></div>
+</header>
+
+<main>
+  <section class="card formal-card">
+    <div class="formal-head">
+      <h2>Definisi formal DFA: M = (Q, Σ, δ, q₀, F)</h2>
+      <span>Setiap state punya tepat 4 transisi keluar (deterministik lengkap)</span>
+    </div>
+    <div class="formal-grid">
+      <div class="tile"><b>Q (State)</b><code>{q0 … q7, qd}</code></div>
+      <div class="tile"><b>Σ (Alfabet)</b><code>{L, D, S, X}</code><small>huruf, angka, simbol, lainnya</small></div>
+      <div class="tile"><b>q₀ (Start)</b><code>q0</code><small>password kosong</small></div>
+      <div class="tile"><b>F (Accept)</b><code class="g">{q7}</code><small>huruf + angka + simbol lengkap</small></div>
+      <div class="tile"><b>Dead / Trap</b><code class="r">qd</code><small>ada karakter ilegal</small></div>
+    </div>
+  </section>
+  <section class="card input-card">
+    <h2>Masukkan password</h2>
+    <input id="pw" type="text" autocomplete="off" spellcheck="false" placeholder="contoh: ezay@123" maxlength="24">
+    <div class="tape" id="tape" aria-live="polite"></div>
+    <div class="btns">
+      <button id="btnRun" class="btn primary">Jalankan</button>
+      <button id="btnStep" class="btn">Langkah</button>
+      <button id="btnReset" class="btn ghost">Reset</button>
+    </div>
+    <div id="result" class="result idle">Menunggu input</div>
+    <div class="rule">
+      <b>Aturan</b>
+      <p>Minimal 1 huruf, 1 angka, dan 1 simbol, urutan bebas.</p>
+      <ul class="legend">
+        <li><i>L</i>huruf A–Z, a–z</li>
+        <li><i>D</i>angka 0–9</li>
+        <li><i>S</i>simbol ! @ # $ % ^ &amp; *</li>
+      </ul>
+      <small>Tiap state mengingat jenis karakter yang sudah muncul (2³ = 8 state) + 1 dead state.</small>
+    </div>
+  </section>
+
+  <section class="card diagram-card">
+    <h2>Diagram state</h2>
+    <svg id="svg" viewBox="0 0 720 520" role="img" aria-label="Diagram DFA"></svg>
+  </section>
+
+  <section class="card lock-card">
+    <h2>Simulasi gembok password</h2>
+    <div class="lock-stage">
+      <svg id="lock" class="lock" viewBox="0 0 140 160" role="img" aria-label="Gembok password">
+        <path class="shackle" d="M38 82V54a32 32 0 0 1 64 0v28"/>
+        <rect class="body" x="18" y="76" width="104" height="78" rx="16"/>
+        <circle cx="70" cy="106" r="10" fill="#12294f"/>
+        <rect x="66" y="108" width="8" height="26" rx="4" fill="#12294f"/>
+      </svg>
+      <ul class="needs">
+        <li id="need-L"><i></i>Huruf (L)</li>
+        <li id="need-D"><i></i>Angka (D)</li>
+        <li id="need-S"><i></i>Simbol (S)</li>
+      </ul>
+    </div>
+    <p id="lockInfo" class="lock-info"></p>
+  </section>
+
+  <section class="card table-card">
+    <h2>Tabel transisi</h2>
+    <table id="tbl"></table>
+  </section>
+
+  <section class="card log-card">
+    <h2>Log langkah</h2>
+    <ol id="log"><li class="muted">Belum ada langkah.</li></ol>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
